@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0a">
+  <meta name="description" content="Punta Cana Restaurant — cuisine généreuse, ambiance chaleureuse et rooftop à El Mourouj, Tunis.">
+  <title>Punta Cana — Restaurant & Lounge | El Mourouj</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0a;--panel:#121210;--panel2:#171613;--gold:#d8a64a;--gold2:#f0c873;
+      --cream:#f6f0e6;--muted:#aaa49a;--line:rgba(216,166,74,.24);--white:#fff;
+      --serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",Arial,sans-serif;--logo:url("https://i.postimg.cc/yJzf2YTC/logo-transparent.png");
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    html,body{max-width:100%;overflow-x:hidden}
+    body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+    button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+    img,video{max-width:100%}
+    .container{width:min(1180px,92%);margin:auto}
+    .topbar{font-size:12px;color:#c9c2b7;border-bottom:1px solid rgba(255,255,255,.07);background:#070706;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+    .topbar .inner{display:flex;justify-content:space-between;gap:18px;padding:9px 0;flex-wrap:wrap}
+    .topbar span{display:flex;align-items:center;gap:8px}
+    header{position:absolute;top:35px;left:0;width:100%;z-index:20;background:linear-gradient(180deg,rgba(0,0,0,.7),transparent);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+    nav{height:84px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:12px}.logo-img{width:180px;height:132px;object-fit:contain;border-radius:8px;border:0;box-shadow:none;background:transparent;padding:0}.palm{font-size:35px;color:var(--gold)}
+    .brand strong{font-family:var(--serif);font-size:30px;letter-spacing:2px;display:block;line-height:.85}
+    .brand small{font-size:9px;letter-spacing:5px;color:var(--gold);margin-left:4px}
+    .links{display:flex;gap:30px;font-size:13px}.links a{color:#eee;position:relative}.links a:hover{color:var(--gold)}
+    .nav-cta,.btn{background:var(--gold);color:#17120a;padding:14px 21px;border-radius:3px;font-weight:700;border:1px solid var(--gold);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+    .nav-cta:hover,.btn:hover{background:var(--gold2)}
+    .hero{min-height:780px;display:flex;align-items:center;position:relative;overflow:hidden;background:
+      linear-gradient(90deg,rgba(5,5,4,.94) 0%,rgba(5,5,4,.72) 43%,rgba(5,5,4,.18) 100%),
+      url("https://i.postimg.cc/2yyvrNXL/restaurant-1.jpg") center/cover}
+    .hero:after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(transparent,var(--bg))}
+    .hero-content{position:relative;z-index:2;padding-top:90px;max-width:760px}
+    .eyebrow{letter-spacing:5px;text-transform:uppercase;color:var(--gold);font-size:12px;font-weight:700}
+    h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:.95;margin:14px 0}
+    h1{font-size:clamp(62px,9vw,120px);letter-spacing:-2px}.hero p{font-size:18px;max-width:520px;color:#ded8cf}
+    .actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.btn.secondary{background:transparent;color:var(--cream);border-color:rgba(255,255,255,.35)}
+    .rating{margin-top:30px;display:inline-flex;align-items:center;gap:14px;padding:12px 16px;background:rgba(12,12,10,.72);border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:8px}
+    .stars{color:var(--gold);letter-spacing:3px}.rating small{color:var(--muted)}
+    .trust{position:relative;z-index:5;margin-top:-42px}.trustbar{border:1px solid var(--line);border-radius:22px;background:rgba(18,18,16,.94);padding:18px 24px;display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+    .trustbar span{font-size:12px;color:#ded7ca;letter-spacing:.4px}.trustbar b{color:var(--gold);margin-right:7px}
+    section{padding:105px 0}.grid2{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center}
+    .section-title{font-size:62px}.lead{color:#c5bfb4;max-width:530px}.stats{display:flex;gap:40px;margin:32px 0}.stat strong{font-family:var(--serif);font-size:38px;color:var(--gold);display:block}.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+    .mosaic{display:grid;grid-template-columns:1.4fr .9fr;gap:12px}.photo{border-radius:10px;overflow:hidden;border:1px solid var(--line);min-height:190px;background-position:center;background-size:cover}.photo.big{grid-row:span 2;min-height:420px}
+    .p1{background-image:url("https://i.postimg.cc/HLp0hphL/image.png")}
+    .p2{background-image:url("https://i.postimg.cc/cJc83LV5/restaurant-2.jpg")}
+    .p3{background-image:url("https://i.postimg.cc/2yyvrNXL/restaurant-1.jpg")}
+    .p4{background-image:url("https://i.postimg.cc/fykBgwk2/image.png")}
+    .menu-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:38px}.menu-head h2{margin-bottom:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden;transition:.25s}.card:hover{transform:translateY(-5px);border-color:rgba(216,166,74,.55)}
+        .card-body{padding:18px}.card h3{font-size:26px;margin:0 0 4px}.card p{font-size:12px;color:var(--muted);min-height:40px;margin:0}.price{color:var(--gold);font-weight:700;margin-top:12px}
+    .dark-section{background:#10100e;border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)}
+    .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.video-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}.video-frame{position:relative;width:100%;aspect-ratio:9/16;background:#000}.video-frame video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;border:0;background:#000}.video-card>div:last-child{padding:18px}.video-card strong{display:block;font-family:var(--serif);font-size:25px}.video-card small{display:block;color:var(--muted);margin-top:5px}.video-note{font-size:12px;color:var(--muted);margin-top:18px}.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.review{background:var(--panel);border:1px solid var(--line);padding:26px;border-radius:9px}.review .stars{font-size:13px}.review p{color:#d6d0c5;font-size:14px;min-height:110px}.review strong{display:block}.review small{color:var(--muted)}
+    .reserve{background:linear-gradient(90deg,rgba(7,7,6,.88),rgba(7,7,6,.55)),url("https://i.postimg.cc/2yyvrNXL/restaurant-1.jpg") center/cover;border:1px solid var(--line);border-radius:14px;padding:55px;display:flex;align-items:center;justify-content:space-between;gap:30px}.reserve h2{font-size:52px;margin:0}.reserve p{color:#d3ccc0}
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:50px}.info-row{padding:20px 0;border-bottom:1px solid rgba(255,255,255,.08)}.info-row b{display:block;color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase}.info-row span{display:block;margin-top:5px;color:#ddd}
+    footer{padding:55px 0 25px;border-top:1px solid rgba(255,255,255,.08)}.footergrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}.footergrid h4{font-family:var(--serif);font-size:24px;margin:0 0 15px}.footergrid a,.footergrid p{font-size:13px;color:var(--muted);display:block;margin:7px 0}.copyright{border-top:1px solid rgba(255,255,255,.08);margin-top:35px;padding-top:18px;font-size:11px;color:#777}
+    .menu-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;margin:34px 0 8px;scrollbar-width:thin;scrollbar-color: #545454 #17120a;}
+    .menu-tabs::-webkit-scrollbar{height:5px}.menu-tabs::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px}
+    .tab-btn{flex:none;background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 17px;min-height:40px;border-radius:20px;font-size:12px;letter-spacing:.4px;cursor:pointer;white-space:nowrap;font-family:var(--sans);transition:.2s}
+    .tab-btn:hover{color:var(--cream);border-color:rgba(216,166,74,.55)}
+    .tab-btn.active{background:var(--gold);color:#17120a;border-color:var(--gold);font-weight:700}
+    .menu-panel{display:none}.menu-panel.active{display:block;animation:fadein .35s ease}
+    @keyframes fadein{from{opacity:0}to{opacity:1}}
+    .menu-list{display:grid;grid-template-columns:1fr 1fr;gap:0 46px}
+    .menu-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:17px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+    .menu-row .mi-name{font-family:var(--serif);font-size:19px;color:var(--cream);margin:0 0 3px;font-weight:600}
+    .menu-row .mi-desc{font-size:12px;color:var(--muted);margin:0;max-width:340px}
+    .menu-row .mi-price{color:var(--gold);font-weight:700;font-size:14px;white-space:nowrap;padding-left:8px;flex:none}
+    @media(max-width:700px){.menu-list{grid-template-columns:1fr}}
+    .mobile-toggle{display:none;background:none;border:0;color:#fff;font-size:25px;width:44px;height:44px;align-items:center;justify-content:center;flex:none}
+    .reveal{opacity:0;transform:translateY(22px);transition:.7s ease}.reveal.visible{opacity:1;transform:none}
+
+    /* Mobile slide-in navigation */
+    .mobile-nav{position:fixed;inset:0;z-index:100;visibility:hidden;pointer-events:none}
+    .mobile-nav__overlay{position:absolute;inset:0;background:rgba(4,4,3,.6);opacity:0;transition:opacity .3s ease}
+    .mobile-nav__panel{position:absolute;top:0;right:0;height:100%;width:min(320px,82%);background:var(--panel2);border-left:1px solid var(--line);display:flex;flex-direction:column;padding:max(22px,env(safe-area-inset-top)) 26px 26px;transform:translateX(100%);transition:transform .32s ease;padding-right:calc(26px + env(safe-area-inset-right))}
+    body.nav-open .mobile-nav{visibility:visible;pointer-events:auto}
+    body.nav-open .mobile-nav__overlay{opacity:1}
+    body.nav-open .mobile-nav__panel{transform:translateX(0)}
+    body.nav-open{overflow:hidden}
+    .mobile-nav__close{align-self:flex-end;background:none;border:1px solid var(--line);color:var(--cream);width:40px;height:40px;border-radius:50%;font-size:18px;display:flex;align-items:center;justify-content:center}
+    .mobile-nav__links{display:flex;flex-direction:column;gap:6px;margin-top:34px}
+    .mobile-nav__links a{font-family:var(--serif);font-size:24px;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.08);color:var(--cream)}
+    .mobile-nav__links a:active{color:var(--gold)}
+    .mobile-nav .btn{margin-top:28px;width:100%}
+    .mobile-nav__meta{margin-top:auto;padding-top:24px;font-size:12px;color:var(--muted);line-height:1.8}
+    .mobile-nav__meta a{color:var(--gold)}
+
+    @media(max-width:900px){.links{display:none}.mobile-toggle{display:flex}.nav-cta{display:none}.grid2,.contact{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.video-grid{grid-template-columns:1fr 1fr}.reviews{grid-template-columns:1fr}.footergrid{grid-template-columns:1fr 1fr}.hero{min-height:auto;padding-bottom:70px}.section-title{font-size:50px}}
+    @media(max-width:600px){.topbar{font-size:11px}.topbar .inner{justify-content:center;text-align:center}.topbar span:nth-child(3){display:none}header{top:0;padding-top:max(14px,env(safe-area-inset-top))}nav{height:auto;padding:12px 0}.logo-img{width:130px;height:96px}.brand strong{font-size:25px}.hero{min-height:calc(100dvh - 20px)}.hero-content{padding-top:34px}h1{font-size:clamp(48px,15vw,62px)}.hero p{font-size:16px}.actions{gap:10px}.actions .btn{flex:1 1 auto;padding:14px 16px;font-size:14px;text-align:center}.rating{width:100%}.trustbar{border-radius:14px;justify-content:flex-start;padding:16px}.trustbar span{width:45%}section{padding:60px 0}.section-title{font-size:36px}.cards{grid-template-columns:1fr}.video-grid{grid-template-columns:1fr}.mosaic{grid-template-columns:1fr 1fr}.photo.big{min-height:260px}.reserve{padding:26px;display:block;text-align:left}.reserve h2{font-size:36px;margin-bottom:16px}.reserve .btn{width:100%}.footergrid{grid-template-columns:1fr;gap:26px}.stats{gap:20px;flex-wrap:wrap}.stat strong{font-size:28px}.menu-head{flex-direction:column;align-items:flex-start}.tab-btn{padding:11px 16px;font-size:13px}.contact .btn{width:100%;text-align:center}}
+    @media(max-width:380px){h1{font-size:44px}.section-title{font-size:30px}.trustbar span{width:100%}}
+    @media(hover:none){.card:hover{transform:none}.tab-btn:hover{color:var(--muted);border-color:var(--line)}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container inner">
+    <span>⌖ Résidence Al Ahmadi 12, Mourouj 6, El Mourouj</span><span>◷ Ouvert tous les jours · 7h00 — 01h00</span><span>☎ 27 024 243</span>
+  </div></div>
+
+  <header><div class="container"><nav>
+    <a class="brand" href="#" aria-label="Punta Cana Restaurant"><img class="logo-img" src="https://i.postimg.cc/yJzf2YTC/logo-transparent.png" alt="Punta Cana Café Restaurant logo"></a>
+    <div class="links"><a href="#accueil">Accueil</a><a href="#apropos">À propos</a><a href="#menu">Menu</a><a href="#avis">Avis</a><a href="#contact">Contact</a></div>
+    <a class="nav-cta" href="tel:+21627024243">Réserver une table</a><button class="mobile-toggle" id="mobileToggleBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav">☰</button>
+  </nav></div></header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav__overlay" id="mobileNavOverlay"></div>
+    <div class="mobile-nav__panel" role="dialog" aria-modal="true" aria-label="Menu de navigation">
+      <button class="mobile-nav__close" id="mobileNavClose" aria-label="Fermer le menu">✕</button>
+      <div class="mobile-nav__links">
+        <a href="#accueil">Accueil</a>
+        <a href="#apropos">À propos</a>
+        <a href="#menu">Menu</a>
+        <a href="#avis">Avis</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="btn" href="tel:+21627024243">☎ Réserver — 27 024 243</a>
+      <div class="mobile-nav__meta">
+        Résidence Al Ahmadi 12, Mourouj 6, El Mourouj<br>
+        Ouvert tous les jours · 7h00 — 01h00
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" id="accueil"><div class="container"><div class="hero-content reveal">
+      <div class="eyebrow">Vivez l'expérience</div><h1>PUNTA<br>CANA</h1>
+      <p>Cuisine généreuse, ambiance unique, moments inoubliables. Une adresse chaleureuse à El Mourouj pour bruncher, déjeuner, dîner ou simplement profiter.</p>
+      <div class="actions"><a class="btn" href="#reservation">Réserver une table →</a><a class="btn secondary" href="#menu">Voir le menu ↗</a></div>
+      <div class="rating"><span class="stars">★★★★★</span><strong>3,9</strong><small>216 avis · TND 10–20 / personne</small></div>
+    </div></div></section>
+
+    <div class="trust"><div class="container"><div class="trustbar">
+      <span><b>♜</b>Dîner sur place</span><span><b>◈</b>À emporter</span><span><b>⌂</b>Terrasse & Rooftop</span><span><b>☕</b>Excellents cafés</span><span><b>◐</b>Halal Food</span>
+    </div></div></div>
+
+    <section id="apropos"><div class="container grid2">
+      <div class="reveal"><div class="eyebrow">À propos de nous</div><h2 class="section-title">Plus qu'un restaurant,<br>une destination.</h2>
+        <p class="lead">Punta Cana, c'est l'alliance parfaite entre une cuisine généreuse et une ambiance chaleureuse. Que ce soit pour un brunch entre amis, un dîner en famille ou un moment autour d'un café, venez prendre le temps de profiter.</p>
+        <div class="stats"><div class="stat"><strong>216+</strong><span>Avis clients</span></div><div class="stat"><strong>7J/7</strong><span>Ouvert</span></div><div class="stat"><strong>∞</strong><span>Bons moments</span></div></div>
+        <a class="btn secondary" href="#contact">Découvrir Punta Cana →</a>
+      </div>
+      <div class="mosaic reveal"><div class="photo big p1"></div><div class="photo p2"></div><div class="photo p3"></div><div class="photo p4"></div></div>
+    </div></section>
+
+    <section class="dark-section" id="menu"><div class="container">
+      <div class="menu-head reveal"><div><div class="eyebrow">Notre menu</div><h2 class="section-title">Nos incontournables</h2></div><a class="btn secondary" href="#menu-complet">Voir tout le menu →</a></div>
+      <div class="cards">
+        <article class="card reveal"><div class="card-body"><h3>Ravioli Saumon</h3><p>Saumon, sauce blanche, gorgonzola et pistache.</p><div class="price">41,000 TND</div></div></article>
+        <article class="card reveal"><div class="card-body"><h3>Pizza Salmone</h3><p>Sauce rosée, mozzarella, saumon fumé, roquette.</p><div class="price">35,000 TND</div></div></article>
+        <article class="card reveal"><div class="card-body"><h3>Burger Crunchy</h3><p>Poulet panné, champignons, mayo-pesto, gruyère.</p><div class="price">19,500 TND</div></div></article>
+        <article class="card reveal"><div class="card-body"><h3>Tagliatelle Bolognaise</h3><p>Viande hachée, tomate et parmigiano.</p><div class="price">22,000 TND</div></div></article>
+        <article class="card reveal"><div class="card-body"><h3>Crêpe Nutella Banane</h3><p>Nutella et banane, simple et généreuse.</p><div class="price">14,500 TND</div></div></article>
+        <article class="card reveal"><div class="card-body"><h3>Panuzzo Filet Steak Cheese</h3><p>Émincé de bœuf, sauce fromage, laitue, tomates.</p><div class="price">19,000 TND</div></div></article>
+      </div>
+      <div id="menu-complet" style="margin-top:70px" class="reveal">
+        <div class="eyebrow">À découvrir</div><h2 class="section-title">Une carte pour toutes les envies.</h2>
+        <p class="lead">Parcourez notre carte complète par catégorie.</p>
+
+        <div class="menu-tabs" role="tablist" >
+          <button class="tab-btn active" data-tab="omelettes">Omelettes</button>
+          <button class="tab-btn" data-tab="pilons">Pilons</button>
+          <button class="tab-btn" data-tab="viandes">Viandes</button>
+          <button class="tab-btn" data-tab="entrees-chaudes">Entrées Chaudes</button>
+          <button class="tab-btn" data-tab="burgers">Burgers</button>
+          <button class="tab-btn" data-tab="pasta-rouge">Pasta Sauce Rouge</button>
+          <button class="tab-btn" data-tab="entrees-froides">Entrées Froides</button>
+          <button class="tab-btn" data-tab="pasta-blanche">Pasta Sauce Blanche</button>
+          <button class="tab-btn" data-tab="ravioli">Ravioli</button>
+          <button class="tab-btn" data-tab="crepes-sucrees">Crêpes Sucrées</button>
+          <button class="tab-btn" data-tab="cold-drinks">Cold Drinks</button>
+          <button class="tab-btn" data-tab="panuzzos">Panuzzos</button>
+          <button class="tab-btn" data-tab="glovo-deals">Glovo Deals</button>
+          <button class="tab-btn" data-tab="volailles">Volailles</button>
+          <button class="tab-btn" data-tab="gratins">Gratins</button>
+          <button class="tab-btn" data-tab="pizzas">Pizzas</button>
+          <button class="tab-btn" data-tab="pasta-rose">Pasta Sauce Rosé</button>
+          <button class="tab-btn" data-tab="crepes-salees">Crêpes Salées</button>
+        </div>
+
+        <div class="menu-panels">
+          <div class="menu-panel active" id="tab-omelettes"><div class="menu-list">
+            <div class="menu-row"><div><p class="mi-name">Omelette Végétarienne</p><p class="mi-desc">Œuf, végétarienne</p></div><div class="mi-price">11,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Omelette Thon Fromage</p><p class="mi-desc">Œuf, thon, fromage</p></div><div class="mi-price">12,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Omelette Jambon Fromage</p><p class="mi-desc">Œuf, jambon, fromage</p></div><div class="mi-price">12,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Omelette Nature</p><p class="mi-desc">Œuf</p></div><div class="mi-price">10,000 TND</div></div>
+          </div></div>
+
+          <div class="menu-panel" id="tab-pilons"><div class="menu-list">
+            <div class="menu-row"><div><p class="mi-name">4 Pilons Sauce Cheddar</p><p class="mi-desc">Pilons de poulet au sauce cheddar</p></div><div class="mi-price">17,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">6 Pilons Sauce Cheddar</p><p class="mi-desc">Pilons de poulet au sauce cheddar</p></div><div class="mi-price">19,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">8 Pilons Sauce Cheddar</p><p class="mi-desc">Pilons de poulet au sauce cheddar</p></div><div class="mi-price">24,000 TND</div></div>
+          </div></div>
+
+          <div class="menu-panel" id="tab-viandes"><div class="menu-list">
+            <div class="menu-row"><div><p class="mi-name">Filetto Di Manzo</p><p class="mi-desc">Filet de bœuf, légumes sautés, riz ou pâtes</p></div><div class="mi-price">38,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Filetto 3 Poivres</p><p class="mi-desc">Filet de bœuf, sauce poivre, légumes sautés, riz ou pâtes</p></div><div class="mi-price">41,000 TND</div></div>
+          </div></div>
+
+          <div class="menu-panel" id="tab-entrees-chaudes"><div class="menu-list">
+            <div class="menu-row"><div><p class="mi-name">Soupe De Poulet À La Crème</p><p class="mi-desc">Soupe de poulet à la crème</p></div><div class="mi-price">14,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Soupe Seafood À La Crème</p><p class="mi-desc">Soupe seafood à la crème</p></div><div class="mi-price">26,500 TND</div></div>
+          </div></div>
+
+          <div class="menu-panel" id="tab-burgers"><div class="menu-list">
+            <div class="menu-row"><div><p class="mi-name">Burger Classic</p><p class="mi-desc">Steak haché, sauce cocktail, œuf, laitue, tomates, fromage cheddar</p></div><div class="mi-price">19,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Burger Crunchy</p><p class="mi-desc">Poulet panné, champignons sautées, sauce mayo-pesto, laitue, tomates, fromage gruyère</p></div><div class="mi-price">19,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Burger Crispy Chicken</p><p class="mi-desc">Poulet panné, sauce cocktail, laitue, tomates, fromage cheddar</p></div><div class="mi-price">16,000 TND</div></div>
+          </div></div>
+
+          <div class="menu-panel" id="tab-pasta-rouge"><div class="menu-list">
+            <div class="menu-row"><div><p class="mi-name">Spaghetti Puttanesca</p><p class="mi-desc">Sauce tomate, thon, olive câpre, piments de cayenne, parmigiano</p></div><div class="mi-price">23,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Tagliatelle Bolognaise</p><p class="mi-desc">Viande hachée, tomate, parmigiano</p></div><div class="mi-price">22,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Penne Siciliane</p><p class="mi-desc">Sauce tomate, émincé de bœuf, mozzarella, parmigiano</p></div><div class="mi-price">26,500 TND</div></div>
+          </div></div>
+
+          <div class="menu-panel" id="tab-entrees-froides"><div class="menu-list">
+            <div class="menu-row"><div><p class="mi-name">Salade Carpaccio Bresaola</p><p class="mi-desc">Bresaola, mesclun, huile d'olive au citron, parmigiano</p></div><div class="mi-price">31,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Salade Fromagère</p><p class="mi-desc">Mesclun, tomate cerise, vinaigrette au miel, mozzarella, raclette, parmigiano et figue sèche</p></div><div class="mi-price">31,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Salade Gamberi</p><p class="mi-desc">Mesclun, tomate cerise, croton, parmigiano, chevrette pannée et sauce césar</p></div><div class="mi-price">29,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Salade César</p><p class="mi-desc">Mesclun, tomate cerise, croton, parmigiano, poulet grillé et sauce césar</p></div><div class="mi-price">19,000 TND</div></div>
+          </div></div>
+
+          <div class="menu-panel" id="tab-pasta-blanche"><div class="menu-list">
+            <div class="menu-row"><div><p class="mi-name">Penne 5 Fromages</p><p class="mi-desc">Sauce blanche, scamorza, mozzarella, camembert, gorgonzola, parmigiano</p></div><div class="mi-price">31,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Fettuccine Alfredo</p><p class="mi-desc">Sauce blanche, émincé de poulet, champignons frais, parmigiano</p></div><div class="mi-price">29,000 TND</div></div>
+          </div></div>
+
+          <div class="menu-panel" id="tab-ravioli"><div class="menu-list">
+            <div class="menu-row"><div><p class="mi-name">Ravioli Crème De Truffe</p><p class="mi-desc">Ravioli viande hachée, crème de truffe, noix, parmigiano</p></div><div class="mi-price">41,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Ravioli Saumon</p><p class="mi-desc">Ravioli saumon, sauce blanche, gorgonzola et pistache</p></div><div class="mi-price">41,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Ravioli Quatre Fromages</p><p class="mi-desc">Ravioli fromage, sauce fromage et parmigiano</p></div><div class="mi-price">33,500 TND</div></div>
+          </div></div>
+
+          <div class="menu-panel" id="tab-crepes-sucrees"><div class="menu-list">
+            <div class="menu-row"><div><p class="mi-name">Crêpe Nutella</p><p class="mi-desc">Nutella</p></div><div class="mi-price">12,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Crêpe Nutella Banane</p><p class="mi-desc">Nutella, banane</p></div><div class="mi-price">14,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Crêpe Nutella Fruit Sec Banane</p><p class="mi-desc">Nutella, fruit sec, banane</p></div><div class="mi-price">17,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Crêpe Spéculoos</p><p class="mi-desc">Spéculoos</p></div><div class="mi-price">18,000 TND</div></div>
+          </div></div>
+
+          <div class="menu-panel" id="tab-cold-drinks"><div class="menu-list">
+            <div class="menu-row"><div><p class="mi-name">Eau Plate 0,5l</p><p class="mi-desc">Eau plate</p></div><div class="mi-price">2,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Eau Plate 1l</p><p class="mi-desc">Eau plate</p></div><div class="mi-price">3,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Eau Garcie 1l</p><p class="mi-desc">Eau garcie</p></div><div class="mi-price">3,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Coca Cola Original 24cl Canette</p><p class="mi-desc">Boisson gazeuse</p></div><div class="mi-price">4,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Fanta Orange 24cl Canette</p><p class="mi-desc">Boisson gazeuse</p></div><div class="mi-price">4,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Boga Cidre 24cl Canette</p><p class="mi-desc">Boisson gazeuse</p></div><div class="mi-price">4,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Boga Lim 24cl Canette</p><p class="mi-desc">Boisson gazeuse</p></div><div class="mi-price">4,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Energy Drink</p><p class="mi-desc">Boisson énergétique</p></div><div class="mi-price">10,000 TND</div></div>
+          </div></div>
+
+          <div class="menu-panel" id="tab-panuzzos"><div class="menu-list">
+            <div class="menu-row"><div><p class="mi-name">Panuzzo Pollo</p><p class="mi-desc">Poulet grillé, sauce honey moutarde, laitue, tomates, fromage gruyère</p></div><div class="mi-price">17,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Panuzzo Milannais</p><p class="mi-desc">Poulet panné, sauce mayo-pesto, laitue, tomates, fromage raclette</p></div><div class="mi-price">17,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Panuzzo Carnivore</p><p class="mi-desc">Viande hachée, œuf, sauce piquante, laitue, tomates, fromage gruyère</p></div><div class="mi-price">18,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Panuzzo Thaïlandais</p><p class="mi-desc">Chevrette sautée, sauce piquante, laitue, tomates, fromage raclette</p></div><div class="mi-price">18,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Panuzzo Parisien</p><p class="mi-desc">Poulet, champignons, sauce gorgonzola, laitue, tomates</p></div><div class="mi-price">18,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Panuzzo Filet Steak Cheese</p><p class="mi-desc">Émincé de bœuf, sauce fromage, laitue, tomates, fromage gruyère</p></div><div class="mi-price">19,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Panuzzo Filletto</p><p class="mi-desc">Émincé de bœuf, sauce truffes, laitue, tomates, fromage camorza</p></div><div class="mi-price">17,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Panuzzo Mexicain</p><p class="mi-desc">Poulet haché, sauce piquante, laitue, tomates, cheddar</p></div><div class="mi-price">17,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Panuzzo Gamberi</p><p class="mi-desc">Chevrette pannée, sauce cocktail, laitue, tomates, fromage raclette</p></div><div class="mi-price">18,500 TND</div></div>
+          </div></div>
+
+          <div class="menu-panel" id="tab-glovo-deals"><div class="menu-list">
+            <div class="menu-row"><div><p class="mi-name">2 Pizzas Chicken Ou 2 Pizzas Neptune + Boisson 1L</p><p class="mi-desc">Offre spéciale Glovo</p></div><div class="mi-price">34,900 TND</div></div>
+          </div></div>
+
+          <div class="menu-panel" id="tab-volailles"><div class="menu-list">
+            <div class="menu-row"><div><p class="mi-name">Plat Cordon Bleu</p><p class="mi-desc">Escalope de poulet farci, légumes sautés, pâtes rouges</p></div><div class="mi-price">26,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Plat Escalope De Poulet Sauce Champignons</p><p class="mi-desc">Légumes sautés, pâtes blanches</p></div><div class="mi-price">25,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Plat Escalope De Poulet Sauce Citron</p><p class="mi-desc">Légumes sautés, pâtes blanches</p></div><div class="mi-price">23,000 TND</div></div>
+          </div></div>
+
+          <div class="menu-panel" id="tab-gratins"><div class="menu-list">
+            <div class="menu-row"><div><p class="mi-name">Gratin Poulet Jambon Pâte À Crêpes</p><p class="mi-desc">Poulet, jambon, pâte à crêpes</p></div><div class="mi-price">22,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Lasagne Bolognaise</p><p class="mi-desc">Sauce tomate, viande hachée, fromage</p></div><div class="mi-price">25,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Gratin Fruit De Mer Pâte À Crêpes</p><p class="mi-desc">Fruits de mer, pâte à crêpes</p></div><div class="mi-price">30,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Gratin Poulet Champignon Jambon Pâte À Crêpes</p><p class="mi-desc">Poulet, champignon, jambon, pâte à crêpes</p></div><div class="mi-price">25,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Gratin Poulet Champignon Pâte À Crêpes</p><p class="mi-desc">Poulet, champignon, pâte à crêpes</p></div><div class="mi-price">23,000 TND</div></div>
+          </div></div>
+
+          <div class="menu-panel" id="tab-pizzas"><div class="menu-list">
+            <div class="menu-row"><div><p class="mi-name">Pizza Margherita</p><p class="mi-desc">Sauce tomate, mozzarella, basilic, huile d'olive</p></div><div class="mi-price">21,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Pizza Chicken + Boisson 1L + Frites</p><p class="mi-desc">Pizza chicken, boisson 1L, frites</p></div><div class="mi-price">22,900 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Pizza Pepperoni</p><p class="mi-desc">Sauce tomate, mozzarella, pepperoni, piment de cayenne, huile d'olive</p></div><div class="mi-price">26,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Pizza Neptune</p><p class="mi-desc">Sauce tomates, mozzarella, thon, olives, basilic, huile d'olive</p></div><div class="mi-price">26,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Pizza Végétarienne</p><p class="mi-desc">Sauce tomate, champignons frais, courgettes, poivrons, aubergine, tomates cerise</p></div><div class="mi-price">26,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Pizza Pollo Funghi</p><p class="mi-desc">Sauce blanche, mozzarella, poulet, champignons frais, huile d'olive</p></div><div class="mi-price">29,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Pizza Macinata</p><p class="mi-desc">Sauce tomate, mozzarella, viande hachée, œuf, oignons caramélisés</p></div><div class="mi-price">29,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Pizza Pesto & Gamberi</p><p class="mi-desc">Sauce pesto, mozzarella, chevrettes, tomates cerise, huile d'olive</p></div><div class="mi-price">31,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Pizza Fruits De Mer</p><p class="mi-desc">Sauce tomate, mozzarella, chevrettes, calamars, moules fraîches</p></div><div class="mi-price">35,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Pizza Gamberi & Tartufo</p><p class="mi-desc">Sauce aux truffes, mozzarella, chevrettes, parmigiano, huile d'olive</p></div><div class="mi-price">35,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Pizza Cinq Fromages</p><p class="mi-desc">Sauce au choix, mozzarella, gorgonzola, scamorza, parmigiano, camembert</p></div><div class="mi-price">35,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Pizza Salmone</p><p class="mi-desc">Sauce rosée, mozzarella, saumon fumé, roquette, tomates cerise, huile d'olive</p></div><div class="mi-price">35,000 TND</div></div>
+          </div></div>
+
+          <div class="menu-panel" id="tab-pasta-rose"><div class="menu-list">
+            <div class="menu-row"><div><p class="mi-name">Tagliatelle Mare Monte</p><p class="mi-desc">Sauce rosée, chevrette, champignons frais, parmigiano</p></div><div class="mi-price">35,000 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Farfalle Saumon</p><p class="mi-desc">Sauce rosée, saumon fumé, roquette, parmigiano</p></div><div class="mi-price">35,000 TND</div></div>
+          </div></div>
+
+          <div class="menu-panel" id="tab-crepes-salees"><div class="menu-list">
+            <div class="menu-row"><div><p class="mi-name">Crêpe Pepperoni</p><p class="mi-desc">Pepperoni, sauce rouge, mozzarella</p></div><div class="mi-price">15,500 TND</div></div>
+            <div class="menu-row"><div><p class="mi-name">Crêpe Pizza</p><p class="mi-desc">Thon, mozzarella, olives, sauce tomate fraîche</p></div><div class="mi-price">15,500 TND</div></div>
+          </div></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="dark-section" id="videos"><div class="container"><div class="menu-head reveal"><div><div class="eyebrow">En vidéo</div><h2 class="section-title">L'ambiance Punta Cana</h2></div></div><div class="video-grid">
+      <article class="video-card reveal">
+        <div class="video-frame">
+          <video class="reel-video" autoplay muted loop playsinline preload="metadata" aria-label="Punta Cana Reel 01">
+            <source src="https://files.catbox.moe/8s75vk.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div><strong>Découvrez Punta Cana</strong><small>Lecture automatique</small></div>
+      </article>
+      <article class="video-card reveal">
+        <div class="video-frame">
+          <video class="reel-video" autoplay muted loop playsinline preload="metadata" aria-label="Punta Cana Reel 02">
+            <source src="https://files.catbox.moe/jx5kdv.mp4">
+          </video>
+        </div>
+        <div><strong>Ambiance & moments</strong><small>Lecture automatique</small></div>
+      </article>
+      <article class="video-card reveal">
+        <div class="video-frame">
+          <video class="reel-video" autoplay muted loop playsinline preload="metadata" aria-label="Punta Cana Reel 03">
+            <source src="https://files.catbox.moe/y4se4l.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div><strong>Expérience Punta Cana</strong><small>Lecture automatique</small></div>
+      </article>
+    </div><p class="video-note"></p></div></section>
+    <section id="avis"><div class="container"><div class="menu-head reveal"><div><div class="eyebrow">Ils parlent de nous</div><h2 class="section-title">Ce que disent nos clients</h2></div><div class="stars">★★★★★</div></div>
+      <div class="reviews">
+        <article class="review reveal"><div class="stars">★★★★★</div><p>« Tasty food, friendly and generous staff, very cozy atmosphere and the prices are fair! Highly recommend visiting. »</p><strong>Syrine Shell</strong><small>Local Guide</small></article>
+        <article class="review reveal"><div class="stars">★★★★★</div><p>« Excellent service from start to finish! The staff is welcoming, friendly, and very attentive. »</p><strong>Mariem Nasr</strong><small>Cliente</small></article>
+        <article class="review reveal"><div class="stars">★★★★★</div><p>« Amazing service, yummy food and amazing vibes. My one and only cozy place in all over Mourouj. »</p><strong>Amin Sahraoui</strong><small>Local Guide</small></article>
+      </div>
+    </div></section>
+
+    <section id="reservation"><div class="container"><div class="reserve reveal">
+      <div><div class="eyebrow">Votre table vous attend</div><h2>Réservez votre moment.</h2><p>Pour réserver, appelez-nous directement. Simple, rapide et humain.</p></div>
+      <a class="btn" href="tel:+21627024243">☎ 27 024 243</a>
+    </div></div></section>
+
+    <section id="contact"><div class="container contact"><div class="reveal"><div class="eyebrow">Nous trouver</div><h2 class="section-title">À très vite<br>chez Punta Cana.</h2><p class="lead">Situé à El Mourouj, Tunis. Dîner sur place, takeaway, terrasse et rooftop.</p><a class="btn" href="https://www.google.com/maps/place/Punta+Cana+restaurant/@36.7072172,10.2146133,3a,75y,90t/data=!3m7!1e2!3m5!1sCIHM0ogKEICAgICNrvCYIQ!2e10!3e12!7i3120!8i4160!4m20!1m10!3m9!1s0x12fd37eeee3e7019:0x75cbf9a095bd9c58!2sPunta+Cana+restaurant!8m2!3d36.7072172!4d10.2146133!10e5!14m1!1BCgIgAQ!16s%2Fg%2F11svfxtwvd!3m8!1s0x12fd37eeee3e7019:0x75cbf9a095bd9c58!8m2!3d36.7072172!4d10.2146133!10e5!14m1!1BCgIgAQ!16s%2Fg%2F11svfxtwvd?entry=ttu&g_ep=EgoyMDI2MDgxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Voir l'itinéraire ↗</a></div>
+      <div class="reveal">
+        <div class="info-row"><b>Adresse</b><span>Résidence Al Ahmadi 12, Mourouj 6, El Mourouj</span></div>
+        <div class="info-row"><b>Téléphone</b><span>27 024 243</span></div>
+        <div class="info-row"><b>Horaires</b><span>Ouvert tous les jours · 7h00 — 01h00</span></div>
+        <div class="info-row"><b>Services</b><span>Dine-in · Takeaway · Terrasse · Rooftop · Réservations</span></div>
+      </div>
+    </div></section>
+  </main>
+
+  <footer><div class="container"><div class="footergrid">
+    <div><a class="brand" href="#" aria-label="Punta Cana Restaurant"><img class="logo-img" src="https://i.postimg.cc/yJzf2YTC/logo-transparent.png" alt="Punta Cana Café Restaurant logo"></a><p style="margin-top:20px">Cuisine savoureuse, ambiance chaleureuse et moments inoubliables.</p></div>
+    <div><h4>Navigation</h4><a href="#accueil">Accueil</a><a href="#apropos">À propos</a><a href="#menu">Menu</a><a href="#avis">Avis</a></div>
+    <div><h4>Informations</h4><p>P647+VV9, El Mourouj</p><p>27 024 243</p><p>7h00 — 01h00 · 7J/7</p></div>
+    <div><h4>Suivez-nous</h4><a href="#" aria-label="Instagram">Instagram ↗</a><a href="#" aria-label="Facebook">Facebook ↗</a><a href="#" aria-label="Glovo">Glovo ↗</a></div>
+  </div><div class="copyright">© 2026 Punta Cana Restaurant. Tous droits réservés.</div></div></footer>
+
+  <script>
+    const observer = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting && e.target.classList.add('visible')), {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.reel-video').forEach(video => {
+      video.muted = true;
+      video.setAttribute('muted', '');
+      const tryPlay = () => video.play().catch(() => {});
+      tryPlay();
+      new IntersectionObserver(entries => {
+        entries.forEach(entry => entry.isIntersecting ? tryPlay() : video.pause());
+      }, {threshold: .15}).observe(video);
+    });
+
+    (function(){
+      const toggleBtn = document.getElementById('mobileToggleBtn');
+      const closeBtn = document.getElementById('mobileNavClose');
+      const overlay = document.getElementById('mobileNavOverlay');
+      const panel = document.getElementById('mobileNav');
+      const links = panel.querySelectorAll('a');
+
+      function openNav(){
+        document.body.classList.add('nav-open');
+        toggleBtn.setAttribute('aria-expanded','true');
+      }
+      function closeNav(){
+        document.body.classList.remove('nav-open');
+        toggleBtn.setAttribute('aria-expanded','false');
+      }
+      toggleBtn.addEventListener('click', openNav);
+      closeBtn.addEventListener('click', closeNav);
+      overlay.addEventListener('click', closeNav);
+      links.forEach(a => a.addEventListener('click', closeNav));
+      document.addEventListener('keydown', e => { if(e.key === 'Escape') closeNav(); });
+    })();
+
+    document.querySelectorAll('.tab-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+        document.querySelectorAll('.menu-panel').forEach(p=>p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
